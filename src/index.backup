@@ -1,0 +1,906 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-inter: "Inter", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+
+  --transition-border-color: border-color;
+
+  --color-p1: #2EF2FF;
+  --color-p2: #3C52D9;
+  --color-p3: #C8EA80;
+  --color-p4: #EAEDFF;
+  --color-p5: #C4CBF5;
+  --color-s1: #080D27;
+  --color-s2: #0C1838;
+  --color-s3: #334679;
+  --color-s4: #1959AD;
+  --color-s5: #263466;
+  --color-black: #000000;
+  --color-black-100: #05091D;
+
+  --shadow-100: 0px 4px 4px rgba(0, 0, 0, 0.25),
+    0px 16px 24px rgba(0, 0, 0, 0.25),
+    inset 0px 3px 6px #1959AD;
+  --shadow-200: 0px 4px 4px rgba(0, 0, 0, 0.25),
+    0px 16px 24px rgba(0, 0, 0, 0.25),
+    inset 0px 4px 10px #3391FF;
+  --shadow-300: 0px 4px 4px rgba(0, 0, 0, 0.25),
+    0px 16px 24px rgba(0, 0, 0, 0.25),
+    inset 0px 3px 6px #1959AD;
+  --shadow-400: inset 0px 2px 4px 0 rgba(255, 255, 255, 0.05);
+  --shadow-500: 0px 16px 24px rgba(0, 0, 0, 0.25),
+    0px -14px 48px rgba(40, 51, 111, 0.7);
+
+
+  --spacing-1\/5: 20%;
+  --spacing-2\/5: 40%;
+  --spacing-3\/5: 60%;
+  --spacing-4\/5: 80%;
+
+  --spacing-3\/20: 15%;
+  --spacing-7\/20: 35%;
+  --spacing-9\/20: 45%;
+  --spacing-11\/20: 55%;
+  --spacing-13\/20: 65%;
+  --spacing-15\/20: 75%;
+  --spacing-17\/20: 85%;
+  --spacing-19\/20: 95%;
+
+  --spacing-22: 88px;
+  --spacing-100: 100px;
+  --spacing-330: 330px;
+  --spacing-388: 388px;
+  --spacing-400: 400px;
+  --spacing-440: 440px;
+  --spacing-512: 512px;
+  --spacing-640: 640px;
+  --spacing-960: 960px;
+  --spacing-1230: 1230px;
+
+
+  /* z-index */
+  --z-1: 1;
+  --z-2: 2;
+  --z-4: 4;
+
+  /* line height */
+  --line-height-12: 48px;
+
+  /* border radius */
+  --border-radius-14: 14px;
+  --border-radius-20: 20px;
+  --border-radius-40: 40px;
+  --border-radius-half: 50%;
+  --border-radius-7xl: 40px;
+
+  --flex-50: 0 0 50%;
+  --flex-100: 0 0 100%;
+  --flex-256: 0 0 256px;
+  --flex-280: 0 0 280px;
+  --flex-300: 0 0 300px;
+  --flex-320: 1px 0 320px;
+  --flex-540: 0 0 540px;
+
+  /* new custom */
+
+  /* Typography: Font Sizes */
+  --font-size-h-num: 72px;
+  --font-size-h1: 84px;
+  --font-size-h6: 24px;
+  --font-size-body-1: 22px;
+  --font-size-body-2: 18px;
+  --font-size-body-3: 16px;
+  --font-size-base: 16px;
+  --font-size-base-small: 14px;
+  --font-size-small-1: 14px;
+  --font-size-small-2: 12px;
+  --font-size-small-compact: 12px;
+
+  /* Typography: Line Heights */
+  --line-height-h-num: 84px;
+  --line-height-h1: 84px;
+  --line-height-h6: 36px;
+  --line-height-body-1: 36px;
+  --line-height-body-2: 32px;
+  --line-height-body-3: 28px;
+  --line-height-base: 24px;
+  --line-height-base-bold: 24px;
+  --line-height-base-small: 18px;
+  --line-height-small-1: 18px;
+  --line-height-small-2: 16px;
+  --line-height-small-compact: 18px;
+
+
+  /* Typography: Letter Spacing (Tracking) */
+  --letter-spacing-h1: -0.03em;
+  --letter-spacing-body-3: 0.02em;
+  --letter-spacing-base: 0.03em;
+  --letter-spacing-base-small: 0.03em;
+  --letter-spacing-small-1: 0.03em;
+  --letter-spacing-small-2: 0.3em;
+  /* Note: 0.3em seems very wide—confirm if intended */
+  --letter-spacing-small-compact: 0.03em;
+
+
+  /* Gradient custom new*/
+
+  /* Custom Gradients (Background Images) */
+  --background-image-g1: linear-gradient(rgba(196, 203, 245, 0.5), transparent);
+  --background-image-g2: linear-gradient(#3062a3, #19549f);
+  --background-image-g3: linear-gradient(#3c52d9, #0c1838);
+  --background-image-g4: linear-gradient(#253575, #162561);
+  --background-image-g5: linear-gradient(#334679, #162561);
+  --background-image-g6: linear-gradient(#334679, #0c1838);
+  --background-image-g7: linear-gradient(#1b275a, #0e1434);
+  --background-image-g8: linear-gradient(to right, transparent, #2ef2ff, transparent);
+  --background-image-g9: linear-gradient(#080d27, transparent);
+
+
+  /* new commmon hero custom button */
+
+  /* Additional Sizing for Custom Classes (Widths, Heights) */
+  --width-1252: 1252px;
+  --width-252: 252px;
+  --width-1160: 1160px;
+  --width-280: 280px;
+  --width-390: 390px;
+  --height-440: 440px;
+  --height-590: 590px;
+  /* Blur */
+  --blur-200: 200px;
+  /* Fraction-based Positions and Widths (for left, w, etc.) */
+  --inset-left-2\/5: 40%;
+  /* 2/5 = 40% */
+  --inset-left-3\/5: 60%;
+  /* 3/5 = 60% */
+  --inset-left-4: 4rem;
+  /* Assuming standard spacing; adjust if custom */
+  --inset-left-7\/20: 35%;
+  /* 7/20 = 35% (matches your spacing-7/20) */
+  --width-3\/5: 60%;
+  /* 3/5 = 60% */
+  --width-7\/20: 35%;
+  /* 7/20 = 35% */
+  /* Positions for Pseudo-Elements (e.g., top-2/5) */
+  --inset-top-2\/5: 40%;
+  /* For sidebar-before top-2/5 */
+
+  /* new feature pricing faq */
+  /* Additional Sizing and Positions for New Classes */
+  --width-13\/20: 65%;
+  /* 13/20 = 65% for pricing-head_before w-13/20 */
+  --inset-left-1\/5: 20%;
+  /* 1/5 = 20% for pricing-head_before left-1/5 */
+  --size-320: 320px;
+  /* For faq-glow_before size-[320px] */
+  --width-160: 160px;
+  /* For calcs in faq-glow_before (50% - 160px) */
+  --height-0.5: 0.125rem;
+  /* For faq-icon before/after h-0.5 (thin line) */
+  --width-3: 0.75rem;
+  /* For faq-icon before/after w-3 (line width) */
+  --size-2.5: 0.625rem;
+  /* For faq-line_after size-2.5 (already standard, but explicit for pseudo) */
+  /* Blur (already added earlier, but confirm) */
+  --blur-200: 200px;
+
+  /* new  testemonials download footer*/
+
+  /* Additional Sizing and Positions for New Classes (Widths, Heights, Percentages) */
+  --max-width-330: 330px;
+  --max-width-52: 13rem;
+  /* Assuming max-w-52 = 52 * 0.25rem = 13rem; adjust if exact px needed */
+  --width-140: 140px;
+  --width-105: 105px;
+  --width-80: 80px;
+  --width-223: 223px;
+  --width-187: 187px;
+  --width-163: 163px;
+  --width-63.2: 63.2%;
+  /* For download_preview-before w-[63.2%] */
+  --width-42.2: 42.2%;
+  /* For download_preview-after w-[42.2%] */
+  --height-24: 6rem;
+  /* For testimonials_inner-after h-24 (standard, but explicit) */
+  --height-218: 218px;
+  /* For calc(100% + 218px) reference (used in raw) */
+  --size-2.5: 0.625rem;
+  /* Already added earlier, but confirm for dots */
+  --inset-left-1px: 1px;
+  /* For calc(50% - 1px) offsets */
+  --inset-left-5px: 5px;
+  /* For calc(50% - 5px) offsets */
+  --inset-top-1px: 1px;
+  /* For calc(50% - 1px) in download */
+  --inset-top-5px: 5px;
+  /* For calc(50% - 5px) in download */
+  --bottom-52: 13rem;
+  /* -bottom-52 (standard -13rem) */
+  --bottom-212: 212px;
+  /* For -bottom-[212px] */
+  --bottom-102: 102px;
+  /* For max-lg -bottom-[102px] */
+  --top-28: 7rem;
+  /* -top-28 (standard -7rem) */
+  --top-0.5: 0.125rem;
+  /* -top-0.5 */
+  --right-5: 1.25rem;
+  /* -right-5 (standard -1.25rem) */
+  --right-6: 1.5rem;
+  /* right-6 (standard 1.5rem) */
+  --left-6: 1.5rem;
+  /* left-6 (standard 1.5rem) */
+  --top-6: 1.5rem;
+  /* top-6 (standard 1.5rem) */
+}
+
+@layer base {
+  html {
+    @apply bg-s1;
+  }
+
+  body {
+    @apply font-poppins text-[16px] tracking-[-0.03em] text-p5;
+  }
+
+  a {
+    @apply no-underline;
+  }
+
+  img {
+    @apply block max-w-full;
+  }
+
+  button {
+    @apply bg-none tracking-[-0.03em];
+  }
+
+  input {
+    @apply tracking-[-0.03em];
+  }
+}
+
+@layer utilities {
+
+  .h-num {
+    @apply font-inter text-h-num font-bold leading-h-num;
+  }
+
+  .h1 {
+    @apply text-h1 font-black leading-h1 tracking-h1;
+  }
+
+  .h6 {
+    @apply text-h6 font-medium leading-h6;
+  }
+
+  .body-1 {
+    @apply text-body-1 leading-body-1;
+  }
+
+  .body-2 {
+    @apply text-body-2 font-semibold leading-body-2;
+  }
+
+  .body-3 {
+    @apply text-body-3 leading-body-3 tracking-body-3;
+  }
+
+  .base {
+    @apply text-base font-medium leading-base tracking-base;
+  }
+
+  .base-bold {
+    @apply text-base font-bold leading-base-bold;
+  }
+
+  .base-small {
+    @apply text-base-small font-semibold leading-base-small tracking-base-small;
+  }
+
+  .small-1 {
+    @apply text-small-1 font-semibold leading-small-1 tracking-small-1;
+  }
+
+  /* Renamed from .small-2 to .small-secondary to avoid any potential parsing issues with numbers */
+  .small-secondary {
+    @apply text-small-2 font-bold leading-small-2 tracking-small-2;
+  }
+
+  .small-compact {
+    @apply text-small-compact font-semibold leading-small-compact tracking-small-compact;
+  }
+
+  /* END of Typography */
+  /* START of Gradients */
+  .g2 {
+    background-image: var(--background-image-g2);
+  }
+
+  .g3 {
+    background-image: var(--background-image-g3);
+  }
+
+  .g4 {
+    background-image: var(--background-image-g4);
+  }
+
+  .g5 {
+    background-image: var(--background-image-g5);
+  }
+
+  .g6 {
+    background-image: var(--background-image-g6);
+  }
+
+  .g7 {
+    background-image: var(--background-image-g7);
+  }
+
+  .g8 {
+    background-image: var(--background-image-g8);
+  }
+
+  .g9 {
+    background-image: var(--background-image-g9);
+  }
+
+  /* END of Gradients */
+  /* START of Common */
+  .container {
+    @apply mx-auto max-w-1252 px-16 max-xl:px-10 max-lg:px-6 max-sm:px-4;
+  }
+
+  .caption {
+    @apply small-secondary mb-5 uppercase text-p3;
+    /* Updated from small-2 */
+  }
+
+  .scroll-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scroll-hide {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+  }
+
+  /* END of Common */
+
+  /* START of Header */
+  .nav-active {
+    @apply text-p3;
+  }
+
+  .nav-li {
+    @apply relative flex flex-1 items-center justify-between max-lg:flex-col max-lg:items-start;
+  }
+
+  .nav-logo {
+    @apply relative flex flex-1 items-center justify-center;
+  }
+
+  .dot {
+    @apply size-1.5 rounded-full bg-p2 max-lg:hidden;
+  }
+
+  .sidebar-before {
+    position: relative;
+    /* Raw for pseudo context */
+  }
+
+  .sidebar-before::before {
+    @apply absolute -right-64 top-2/5 h-440 w-252 bg-s4 blur-200 content-[''];
+    /* Used vars for h/w/blur */
+    content: '';
+    display: block;
+    /* Ensure pseudo renders */
+  }
+
+  .sidebar-before.max-lg\:before\:absolute::before {
+    /* Responsive pseudo via raw (v4 handles max-lg: prefix indirectly) */
+    @apply max-lg:absolute;
+  }
+
+  /* Note: For max-lg: responsive on pseudo, we approximate with raw; full responsive pseudo needs JS or custom media queries if complex */
+  /* END of Header */
+  /* START of Hero */
+  .hero-img_res {
+    position: relative;
+    /* Raw for positioning context */
+  }
+
+  .hero-img_res.max-lg {
+    top: -10rem;
+    /* max-lg:-top-40 (40=10rem standard) */
+    left: calc(50% - 280px);
+    /* Raw calc */
+    width: 1160px;
+    /* Used var indirectly via raw */
+  }
+
+  .hero-img_res.max-md {
+    bottom: -590px;
+    /* Raw for bottom */
+    left: calc(50% - 390px);
+    /* Raw calc */
+    top: auto;
+  }
+
+  /* END of Hero */
+  /* START of Custom Button */
+  .inner-before {
+    position: relative;
+    /* Raw for pseudo context */
+  }
+
+  .inner-before::before {
+    @apply g7 absolute inset-0 opacity-0 transition-opacity duration-500 content-[''];
+    content: '';
+  }
+
+  .glow-before {
+    position: relative;
+    /* Raw for pseudo context */
+  }
+
+  .glow-before::before {
+    @apply g8 absolute z-4 h-0.5 opacity-0 transition-all duration-500 content-[''];
+    left: var(--inset-left-2/5);
+    /* 2/5 = 40% via var */
+    top: 0;
+    width: var(--width-3/5);
+    /* 3/5 = 60% via var */
+    content: '';
+  }
+
+  .glow-before.group-hover::before {
+    left: 4rem;
+    /* group-hover:before:left-4 (standard) */
+    opacity: 0.4;
+  }
+
+  .glow-after {
+    position: relative;
+    /* Raw for pseudo context */
+  }
+
+  .glow-after::after {
+    @apply g8 absolute bottom-0 z-4 h-0.5 opacity-0 transition-all duration-500 content-[''];
+    left: 4rem;
+    /* Initial left-4 (standard) */
+    width: var(--width-7/20);
+    /* 7/20 = 35% via var */
+    content: '';
+  }
+
+  .glow-after.group-hover::after {
+    left: var(--inset-left-3/5);
+    /* 3/5 = 60% via var */
+    opacity: 0.4;
+  }
+
+  /* END of Custom Button */
+
+
+  /* START of Feature */
+  .feature-after {
+    position: relative;
+    /* Raw for pseudo context */
+  }
+
+  .feature-after::after {
+    @apply g1 absolute right-0 top-0 h-full w-1/2 mix-blend-soft-light content-[''];
+    content: '';
+    display: block;
+    /* Ensure pseudo renders */
+  }
+
+  .feature-after.max-md::after {
+    display: none;
+    /* max-md:after:hidden via raw responsive */
+  }
+
+  /* END of Feature */
+
+  /* START of Pricing */
+  .pricing-head_before {
+    position: relative;
+    /* Raw for pseudo context */
+  }
+
+  .pricing-head_before::before {
+    @apply absolute h-96 bg-s4/50 blur-200 content-[''];
+    bottom: -11rem;
+    /* -bottom-44 (standard -11rem) */
+    left: var(--inset-left-1/5);
+    /* left-1/5 = 20% via var */
+    width: var(--width-13/20);
+    /* w-13/20 = 65% via var */
+    content: '';
+  }
+
+  .pricing-head_btn {
+    @apply base-bold relative z-2 h-16 flex-1 uppercase text-p5 transition-colors duration-500 hover:text-p4;
+  }
+
+  .pricing-head_btn_before {
+    position: relative;
+    /* Raw for pseudo context */
+  }
+
+  .pricing-head_btn_before::before {
+    @apply absolute bg-s4 blur-xl content-[""];
+    top: -4rem;
+    /* -top-16 (standard -4rem) */
+    left: 2.25rem;
+    /* left-9 (standard 2.25rem) */
+    right: 2.25rem;
+    /* right-9 (standard 2.25rem) */
+    content: '';
+  }
+
+  .pricing-bg {
+    @apply pointer-events-none absolute z-2 mx-auto w-960;
+    /* w-960 from existing theme */
+    bottom: -4rem;
+    /* -bottom-16 (standard -4rem) */
+    left: calc(50% - 480px);
+    /* Raw calc; add --width-480: 480px; to theme if you want a var, but raw is fine */
+  }
+
+  .pricing-plan_first {
+    @apply first:rounded-bl-3xl first:rounded-tl-3xl lg:first:border-r-0;
+  }
+
+  .pricing-plan_last {
+    @apply last:rounded-br-3xl last:rounded-tr-3xl lg:last:border-l-0;
+  }
+
+  .pricing-plan_odd {
+    @apply odd:border-s3 odd:bg-s1 lg:odd:mt-12;
+  }
+
+  .pricing-plan_even {
+    @apply even:border-s4;
+    /* even:g7 → Apply gradient via raw for even pseudo */
+  }
+
+  .pricing-plan_even.even {
+    background-image: var(--background-image-g7);
+    /* g7 gradient from theme */
+  }
+
+  /* Note: Tailwind's even: prefix works for utilities, but for custom gradients on even, we use raw selector */
+  /* END of Pricing */
+
+  /* START of FAQ */
+  .faq-line_after {
+    position: relative;
+    /* Raw for pseudo context */
+  }
+
+  .faq-line_after::after {
+    @apply absolute z-4 rounded-half border-2 border-s2 bg-s1 content-[''];
+    top: -0.375rem;
+    /* -top-1.5 (standard -0.375rem) */
+    left: calc(50% - 5px);
+    /* Raw calc for precise centering */
+    width: var(--size-2.5);
+    /* size-2.5 = 0.625rem via var (for square) */
+    height: var(--size-2.5);
+    content: '';
+  }
+
+  .faq-glow_before {
+    position: relative;
+    /* Raw for pseudo context */
+  }
+
+  .faq-glow_before::before {
+    @apply absolute bg-s4/25 mix-blend-soft-light blur-200 content-[''];
+    left: calc(50% - 160px);
+    /* Raw calc using existing --width-160 */
+    top: -160px;
+    /* Raw -160px */
+    width: var(--size-320);
+    /* size-[320px] = 320px via var */
+    height: var(--size-320);
+    content: '';
+  }
+
+  .faq-icon {
+    position: relative;
+    /* Raw for pseudo context */
+  }
+
+  .faq-icon::before {
+    @apply absolute bg-p3 content-[''];
+    height: var(--height-0.5);
+    /* h-0.5 = 0.125rem via var (horizontal line) */
+    width: var(--width-3);
+    /* w-3 = 0.75rem via var */
+    content: '';
+  }
+
+  .faq-icon::after {
+    @apply absolute bg-p3 transition-all duration-500 content-[''];
+    height: var(--height-0.5);
+    /* h-0.5 = 0.125rem via var (vertical line) */
+    width: var(--width-3);
+    /* w-3 = 0.75rem via var */
+    transform: rotate(90deg);
+    /* rotate-90 (standard) */
+    content: '';
+  }
+
+  /* END of FAQ */
+
+
+  /* START of Testimonials */
+  .testimonials_head-res {
+    @apply max-lg:text-center max-lg:mx-auto max-md:text-center;
+    /* text-center implied for responsive */
+    margin-right: 1.5rem;
+    /* max-2xl:mr-6 (6=1.5rem standard) */
+  }
+
+  .testimonials_head-res.max-xl {
+    margin-right: 0.75rem;
+    /* max-xl:mr-3 (3=0.75rem) */
+  }
+
+  .testimonials_head-res.max-lg {
+    margin-bottom: 9rem;
+    /* max-lg:mb-36 (36=9rem) */
+    max-width: var(--max-width-330);
+    /* max-lg:max-w-330 */
+  }
+
+  .testimonials_head-res.max-md {
+    margin-bottom: 6rem;
+    /* max-md:mb-24 (24=6rem) */
+    max-width: var(--max-width-52);
+    /* max-md:max-w-52 */
+  }
+
+  .testimonials_inner-before {
+    position: relative;
+    /* Raw for pseudo context */
+  }
+
+  .testimonials_inner-before::before {
+    @apply pointer-events-none absolute w-0.5 bg-s2 content-[''];
+    top: -7rem;
+    /* -top-28 (standard -7rem) */
+    left: calc(50% - 1px);
+    /* Raw calc using --inset-left-1px */
+    height: calc(100% + 218px);
+    /* Raw calc using --height-218 reference */
+    content: '';
+  }
+
+  .testimonials_inner-before.max-lg::before {
+    top: 0;
+    height: 100%;
+  }
+
+  .testimonials_inner-before.max-md::before {
+    display: none;
+    /* max-md:hidden */
+  }
+
+  .testimonials_inner-after {
+    position: relative;
+    /* Raw for pseudo context */
+  }
+
+  .testimonials_inner-after::after {
+    @apply pointer-events-none absolute w-0.5 bg-s5 content-[''];
+    bottom: -13rem;
+    /* -bottom-52 via var */
+    left: calc(50% - 1px);
+    /* Raw calc */
+    height: var(--height-24);
+    /* h-24 = 6rem via var */
+    content: '';
+  }
+
+  .testimonials_inner-after.max-lg::after {
+    bottom: -6rem;
+    /* max-lg:-bottom-24 (24=6rem) */
+  }
+
+  .testimonials_inner-after.max-md::after {
+    display: none;
+    /* max-md:hidden */
+  }
+
+  .testimonials_group-after {
+    position: relative;
+    /* Raw for pseudo context */
+  }
+
+  .testimonials_group-after::after {
+    @apply pointer-events-none absolute z-2 rounded-half border-2 border-s5 bg-s1 content-[''];
+    bottom: -212px;
+    /* -bottom-[212px] via var */
+    left: calc(50% - 5px);
+    /* Raw calc using --inset-left-5px */
+    width: var(--size-2.5);
+    /* size-2.5 via var (square) */
+    height: var(--size-2.5);
+    content: '';
+  }
+
+  .testimonials_group-after.max-lg::after {
+    bottom: -102px;
+    /* max-lg -bottom-[102px] via var */
+  }
+
+  .testimonials_group-after.max-md::after {
+    display: none;
+    /* max-md:hidden */
+  }
+
+  /* END of Testimonials */
+
+  /* START of Download */
+  .download_tech-link_last {
+    /* Base for last child */
+  }
+
+  .download_tech-link_last.last::before {
+    @apply pointer-events-none absolute h-0.5 bg-s5 content-[''];
+    left: 100%;
+    /* left-full */
+    top: calc(50% - 1px);
+    /* Raw calc using --inset-top-1px */
+    margin-right: 1.5rem;
+    /* mr-6 (standard) */
+    width: var(--width-140);
+    /* w-[140px] via var */
+    content: '';
+  }
+
+  .download_tech-link_last.last.max-xl::before {
+    width: var(--width-105);
+    /* max-xl:w-[105px] */
+  }
+
+  .download_tech-link_last.last.max-lg::before {
+    width: var(--width-80);
+    /* max-lg:w-[80px] */
+  }
+
+  .download_tech-link_last.last.max-md::before {
+    display: none;
+    /* max-md:hidden */
+  }
+
+  .download_tech-link_last.last::after {
+    @apply pointer-events-none absolute z-2 rounded-half border-2 border-s5 bg-s1 content-[''];
+    left: var(--width-223);
+    /* left-[223px] via var */
+    top: calc(50% - 5px);
+    /* Raw calc using --inset-top-5px */
+    width: var(--size-2.5);
+    /* size-2.5 via var (dot) */
+    height: var(--size-2.5);
+    content: '';
+  }
+
+  .download_tech-link_last.last.max-xl::after {
+    left: var(--width-187);
+    /* max-xl:left-[187px] */
+  }
+
+  .download_tech-link_last.last.max-lg::after {
+    left: var(--width-163);
+    /* max-lg:left-[163px] */
+  }
+
+  .download_tech-link_last.last.max-md::after {
+    display: none;
+    /* max-md:hidden */
+  }
+
+  .download_tech-icon {
+    @apply relative z-2 flex size-full items-center justify-center transition-all duration-500;
+  }
+
+  .download_tech-icon_before {
+    position: relative;
+    /* Raw for pseudo context */
+  }
+
+  .download_tech-icon_before::before {
+    @apply absolute rounded-half bg-s2 content-[''];
+    inset: 0.375rem;
+    /* inset-1.5 (standard 0.375rem) */
+    content: '';
+  }
+
+  .download_tech-icon_before:hover {
+    border-color: var(--color-s4);
+    /* hover:border-s4 via raw (assumes border exists on parent) */
+  }
+
+  /* Raw CSS for SVG path hover (can't use @apply for deep selectors) */
+  .download_tech-link:hover .download_tech-icon svg path {
+    fill: var(--color-p1);
+    /* fill-p1 using theme color var */
+  }
+
+  .download_preview-before {
+    position: relative;
+    /* Raw for pseudo context */
+  }
+
+  .download_preview-before::before {
+    @apply g8 absolute h-0.5 opacity-40 content-[''];
+    top: -0.125rem;
+    /* -top-0.5 via var */
+    right: var(--right-6);
+    /* right-6 via var */
+    width: var(--width-63.2);
+    /* w-[63.2%] via var */
+    content: '';
+  }
+
+  .download_preview-after {
+    position: relative;
+    /* Raw for pseudo context */
+  }
+
+  .download_preview-after::after {
+    @apply g8 absolute h-0.5 opacity-40 content-[''];
+    bottom: -0.125rem;
+    /* -bottom-0.5 via var */
+    left: var(--left-6);
+    /* left-6 via var */
+    width: var(--width-42.2);
+    /* w-[42.2%] via var */
+    content: '';
+  }
+
+  .download_preview-dot {
+    @apply absolute rounded-half;
+    top: var(--top-6);
+    /* top-6 via var */
+    width: var(--size-2.5);
+    /* size-2.5 via var (assuming square; add bg if needed) */
+    height: var(--size-2.5);
+  }
+
+  /* END of Download */
+
+  /* START of Footer */
+  .legal-after {
+    position: relative;
+    /* Raw for pseudo context */
+  }
+
+  .legal-after::after {
+    @apply absolute h-0.5 rounded-half bg-p2 content-[''];
+    right: -1.25rem;
+    /* -right-5 via var */
+    top: calc(50% - 1px);
+    /* Raw calc using --inset-top-1px */
+    width: 0.125rem;
+    /* w-0.5 (small dot) */
+    height: 0.125rem;
+    content: '';
+  }
+
+  .social-icon {
+    @apply flex size-10 items-center justify-center rounded-full border-2 border-s4/25 bg-s1/5 transition-all duration-500 hover:border-s4;
+  }
+
+  /* END of Footer */
+}
